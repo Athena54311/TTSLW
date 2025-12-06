@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Torts Flashcards – Embedded Deck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #121212;
+    --card-bg: #1e1e1e;
+    --text: #f5f5f5;
+    --accent: #4f9dff;
+    --accent2: #00c896;
+    --border: #2a2a2a;
+  }
+  body.light {
+    --bg: #f5f5f5;
+    --card-bg: #ffffff;
+    --text: #222222;
+    --accent: #0066cc;
+    --accent2: #008f66;
+    --border: #dddddd;
+  }
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  .controls {
+    margin: 10px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  #status {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  #card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    max-width: 700px;
+    width: 90%;
+    padding: 20px 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 200px;
+  }
+  #card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+  #front, #back {
+    text-align: left;
+  }
+  #front h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-size: 1.4rem;
+  }
+  #front p {
+    margin: 4px 0;
+    opacity: 0.85;
+  }
+  #back h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+  #back p {
+    margin: 4px 0 8px;
+  }
+  .buttons {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  button {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: var(--accent);
+    color: #ffffff;
+    min-width: 90px;
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  button.secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+  }
+  button.special {
+    background: var(--accent2);
+  }
+  #counter {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>Torts Flashcards – Negligence (Embedded)</h1>
+
+  <div class="controls">
+    <button class="secondary" id="themeToggle">Toggle Light/Dark</button>
+    <span id="status">Deck loaded: embedded torts CSV (rows 0–87, non-empty).</span>
+  </div>
+
+  <div id="card">
+    <div id="front"></div>
+    <div id="back" style="display:none;"></div>
+  </div>
+
+  <div class="buttons">
+    <button id="flipBtn">Flip</button>
+    <button id="nextBtn">Next</button>
+    <button id="shuffleBtn" class="special">Shuffle deck</button>
+  </div>
+
+  <div id="counter"></div>
+
+<script>
+const cards = [
+  {
+    "front": "Ingersoll v. Liberty Bank of Buffalo",
+    "back": "<p><strong>Summary:</strong> defective step, carrying box - slipped and fell\u0085 died a few months later.</p><p><strong>Rule:</strong> if there are multiple possible causes, and they are all just as likely, the plaintiff can recover nothing because they failed to prove the defendant caused the harm.\u00a0Need to prove \"more likely than not\"</p><p><strong>Exam Use:</strong> Failure of proof in causation</p>"
+  },
+  {
+    "front": "Fordham v Governor Village",
+    "back": "<p><strong>Summary:</strong> Bridge crossing - holes - planks of different sizes to cover holes</p><p><strong>Rule:</strong> plaintiff can show facts/conditions of defendant\u0092s negligence and the cause of injuries and negligence can be inferred</p><p><strong>Exam Use:</strong> Res ipsa / inference</p>"
+  },
+  {
+    "front": "Scharff",
+    "back": "<p><strong>Summary:</strong> Cement bags stacked - two possibilities: bad stacking OR bad flooring = bags falling and causing harm</p><p><strong>Rule:</strong> If two equally possible causes present, and one is not the defendant's doing, then the plaintiff can recover nothing because they did not prove negligence</p><p><strong>Exam Use:</strong> Plaintiff fails if multiple causes that are equally possible (and not all by defendant)</p>"
+  },
+  {
+    "front": "Stubbs v City of Rochester",
+    "back": "<p><strong>Summary:</strong> Typhoid; employed near contamination zone</p><p><strong>Rule:</strong> not all causes need to be eliminated, just evidence of defendant\u0092s negligence</p><p><strong>Exam Use:</strong> Reasonable inference, don't need to eliminate all possible causes</p>"
+  },
+  {
+    "front": "Palsgraf v Long Isand Railroad",
+    "back": "<p><strong>Summary:</strong> Railroad; dynamite; random tower fell on woman</p><p><strong>Rule:</strong> Negligence can be est'd through proximate cause and to an unforeseeable plaintiff</p><p><strong>Exam Use:</strong> Proximate Cause; unforeseeable plaintiff</p>"
+  },
+  {
+    "front": "Robinson v Lindsay",
+    "back": "<p><strong>Summary:</strong> Kid, snowmobile, victim lost use of thumb</p><p><strong>Rule:</strong> Children engaged in adult activities (or inherently dangerous) will be held to the adult standard of care ////// motorized vehicles like snowmobiles or boats are inherently dangerous</p><p><strong>Exam Use:</strong> Children doing inherently dangerous things = adult standard of care</p>"
+  },
+  {
+    "front": "US v Carroll towing",
+    "back": "<p><strong>Rule:</strong> Learned Hand formula :  B (burden) > Magnitude (severity of harm) * Probability (probability it will happen in all instances if no precautions taken)</p><p><strong>Exam Use:</strong> Learned Hand</p>"
+  },
+  {
+    "front": "McCarty v Pheasant Run Inc",
+    "back": "<p><strong>Summary:</strong> Hotel, weird entrance to side of room, not locked - random dude inside - scared guest</p><p><strong>Rule:</strong> Hotel was not negligent; guest not locking sliding door was superseding cause - no evidence that further taken precautions would have prevented the harm</p><p><strong>Exam Use:</strong> Superseding cause</p>"
+  },
+  {
+    "front": "Substantial factor",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Corey v Havener",
+    "back": "<p><strong>Summary:</strong> Two motorcycles next to horses, horse got spooked and injured</p><p><strong>Exam Use:</strong> Substantial Contributing Factor</p>"
+  },
+  {
+    "front": "Doull v Foster",
+    "back": "<p><strong>Summary:</strong> Med Malpr. - progesterone blood shots</p><p><strong>Rule:</strong> CA: \"but-for\" is not a good measure; prefer substantial factor</p>"
+  },
+  {
+    "front": "Zuchowicz v US",
+    "back": "<p><strong>Summary:</strong> medicine at wrong dose - 2x the safe amt., got pulmonary hypertension</p><p><strong>Rule:</strong> Post hoc ergo Procter hoc (after the thing therefore because of the thing) ; If a defendant\u0092s negligence creates a dangerous situation, then causation can be inferred even without direct proof of how the harm occurred.</p><p><strong>Exam Use:</strong> Causation can be est'd if defendant's negligence caused the dangerous situation, even if there isn't direct evidence</p>"
+  },
+  {
+    "front": "Williams v Utica College",
+    "back": "<p><strong>Summary:</strong> Two women assaulted; previous cases of assault on campus</p><p><strong>Rule:</strong> If harm is foreseeable but cause is not proven, there is no case for negligence</p><p><strong>Exam Use:</strong> Foreseeability ? negligence; duty (fs harm/fs plaintiff) + breach + causation = negligence</p>"
+  },
+  {
+    "front": "Williams v Utica College",
+    "back": "<p><strong>Summary:</strong> Two women assaulted; previous cases of assault on campus</p><p><strong>Rule:</strong> Landowner's protection against criminal activity of third parties has test of foreseeability, but still need causation to prove negligence</p><p><strong>Exam Use:</strong> Foreseeability of harm from 3rd parties ? negligence; need to prove  causation</p>"
+  },
+  {
+    "front": "Custom",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Hagerman Constriction Inc v Copeland",
+    "back": "<p><strong>Summary:</strong> hole in the ground; experts called in to say it's custom to cover it up</p><p><strong>Rule:</strong> Custom for industry-specific practices is persuasive evidence</p><p><strong>Exam Use:</strong> Custom for specific industry</p>"
+  },
+  {
+    "front": "Trimarco v Klein",
+    "back": "<p><strong>Summary:</strong> Shower; nontempered glass</p><p><strong>Rule:</strong> Custom is not determinitive, just provides evidence of what a reasonable person would do</p><p><strong>Exam Use:</strong> Custom for RP</p>"
+  },
+  {
+    "front": "Joint & Severable Liability",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Summers v Tice",
+    "back": "<p><strong>Summary:</strong> Quail hunting; two guys shot at a third</p><p><strong>Rule:</strong> If it's impossible to tell who did it, both are liable</p><p><strong>Exam Use:</strong> Joint & Severable liability</p>"
+  },
+  {
+    "front": "Ybarra v Spangards",
+    "back": "<p><strong>Summary:</strong> Surgery, shoulder injury, broadening of res ipsa loquitor tests</p><p><strong>Rule:</strong> Body can be the instrument of harm itself; touches on rules of agency (Dr in charge is liable for whoever did it) and joint & Severable liability</p><p><strong>Exam Use:</strong> Joint & Severable liability</p>"
+  },
+  {
+    "front": "Medical negligence",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Ybarra v Spangards",
+    "back": "<p><strong>Summary:</strong> Surgery, shoulder injury, broadening of res ipsa loquitor tests</p><p><strong>Exam Use:</strong> Res Ipsa Loquitor + body can be instrument of harm</p>"
+  },
+  {
+    "front": "Smith v Finch",
+    "back": "<p><strong>Summary:</strong> Spotted fever in GA; docs did not consider the disease</p><p><strong>Rule:</strong> Docs need to consider unlikely causes that have serious consequences</p><p><strong>Exam Use:</strong> Foreseeability not as important as standard of medical care</p>"
+  },
+  {
+    "front": "Neg Per Se",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Bauman v Crawford",
+    "back": "<p><strong>Summary:</strong> Minor had lack of headlights on bike, collision, broken leg - violated statute</p><p><strong>Rule:</strong> Neg per se is not determinative but evidence of negligence for a minor \u0097 Would a child of the same: age, education, maturity, and experience make the same choice?</p><p><strong>Exam Use:</strong> Neg per se still applies to minors, but only as evidence not determinative of negligence</p>"
+  },
+  {
+    "front": "Constructive Notice",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Clark v KMart",
+    "back": "<p><strong>Summary:</strong> Slipped and fell on smashed grapes that had been there many hours. Lane had been closed, footprints other than plaintiff</p><p><strong>Rule:</strong> Est'd idea of constructive notice: the defendant knew or should have known about the danger and had notice to remove it/prevent harm</p><p><strong>Exam Use:</strong> Constructive notice ESP for shopkeepers' floors</p>"
+  },
+  {
+    "front": "Res Ipsa Loquitor",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Byrne v Boadle",
+    "back": "<p><strong>Summary:</strong> Flour Barrels</p><p><strong>Exam Use:</strong> Res ipsa loquitor</p>"
+  },
+  {
+    "front": "Ybarra v Spangards",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Diff. types of liability",
+    "back": "<p><strong>Summary:</strong> General, Joint and Severable, Alternative, Market Share</p>"
+  },
+  {
+    "front": "Hyowitz v Eli Lilly & Co.",
+    "back": "<p><strong>Summary:</strong> Mothers took pills while pregnant, caused uterine cancer in daughters</p><p><strong>Rule:</strong> Producer is on the hook for % of nationwide pills they made</p><p><strong>Exam Use:</strong> Est'd idea of market share liability</p>"
+  },
+  {
+    "front": "Brenner",
+    "back": "<p><strong>Summary:</strong> Lead Paint Poisoning</p><p><strong>Rule:</strong> Market share liability if: measured period of time and fungible product (one product used in one way)</p><p><strong>Exam Use:</strong> Market share liability</p>"
+  },
+  {
+    "front": "Thomas",
+    "back": "<p><strong>Summary:</strong> Disagreed with Brenner - said it was used too many different ways, over too long a period of time</p><p><strong>Rule:</strong> 1) fungible product (was paint used only for interior or exterior?) 2) market control was not exclusive 3) signature injury correlated to use of product was not identified 4) no definite time frame</p><p><strong>Exam Use:</strong> Inability to establish market share liability</p>"
+  },
+  {
+    "front": "Neg Per Se",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Wright v Brown",
+    "back": "<p><strong>Summary:</strong> Dog bite, quarantine - let out one day early; bit someone again</p><p><strong>Rule:</strong> 1) was there a prima facie breach of statute (PF NPS?) 2) did the harm happen to a person in the class protected by statute? 3) was the type of harm the one the statute meant to prevent 4) legitimate excuse for NPS?</p><p><strong>Exam Use:</strong> Neg Per Se</p>"
+  },
+  {
+    "front": "Ferrell v Baxter",
+    "back": "<p><strong>Summary:</strong> Alaska; driving over the median</p><p><strong>Rule:</strong> Violation of traffic statute is NPS unless excused</p><p><strong>Exam Use:</strong> Neg Per Se</p>"
+  },
+  {
+    "front": "Abnormally Dangerous Act's",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Klein v Perodyne",
+    "back": "<p><strong>Summary:</strong> Fireworks</p><p><strong>Rule:</strong> 4 of 5 factors settled; argued about the manufacturer being liable not pyro company \u0097 doesn't matter bc strict liability applies for abn. Dang. Act's</p><p><strong>Exam Use:</strong> Strict liability for abnormally dangerous activities</p>"
+  },
+  {
+    "front": "Product Liability",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Design Defect (problem w/ all products)",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Greenman v Yuba Power",
+    "back": "<p><strong>Summary:</strong> Wood-working tool, used as advertised and caused severe harm</p><p><strong>Rule:</strong> Est'd product liability as strict liability</p><p><strong>Exam Use:</strong> Prod defect = strict liability</p>"
+  },
+  {
+    "front": "Leichtamer v Am Motors Corp",
+    "back": "<p><strong>Summary:</strong> Jeep; roll bar caused second impact injury</p><p><strong>Rule:</strong> Est'd consumer expectations test: ordinary consumer, ordinary knowledge, ordinary use (as advertised)</p><p><strong>Exam Use:</strong> consumer exp's test. 1) ordinary consumer 2) w/ ordinary knowledge 3) ordinary use of product</p>"
+  },
+  {
+    "front": "BIC",
+    "back": "<p><strong>Summary:</strong> Open & Obvious rule - negligence is not automatic just because a product can cause severe harm</p><p><strong>Rule:</strong> Open & obvious capacity for harm does not establish design defect liability</p><p><strong>Exam Use:</strong> Open & Obvious Capacity for Harm is not grounds for Design Def. Claim</p>"
+  },
+  {
+    "front": "Valk Manuf. v Ramaswamy",
+    "back": "<p><strong>Summary:</strong> Snow plow case, est'd Wade Factors for Risk-Utility Test \u0097 dove into snowplow hydraulics if mixed JX, use in more science-y cases</p><p><strong>Rule:</strong> Wade factors 1) usefulness & desirability 2) likelihood of serious injury 3) avail. Of subst. Product w/ less risk 4) ability to make product safe w/ reasonable care 5) ability to avoid danger (user) 6)  awareness of danger (user) 7) feasibility of spreading loss (pricing / liability insurance)</p><p><strong>Exam Use:</strong> Design Defect - Risk-Utility: Wade Factors</p>"
+  },
+  {
+    "front": "Vautour v Body Masters Sports Industries",
+    "back": "<p><strong>Summary:</strong> Injury with leg press machine ; defendant said it was unreasonable to expect a reasonable alternative design bc it didn't exist</p><p><strong>Rule:</strong> RAD (Reasonable alternative design (not req'd by plaintiff to prove negligence)</p><p><strong>Exam Use:</strong> Design Defect - RAD not Req'd but can help prove negligence</p>"
+  },
+  {
+    "front": "Manufacturing defect (problem with one individual item)",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Escola v Coca Cola",
+    "back": "<p><strong>Summary:</strong> Bottle of coke exploded in waitresses hand</p><p><strong>Rule:</strong> All parties in manufacturing chain can be held liable</p><p><strong>Exam Use:</strong> Product liability = strict liability for manufacturers, distributors, and vendors</p>"
+  },
+  {
+    "front": "Henningsen v Bloomfield Motors",
+    "back": "<p><strong>Summary:</strong> Wife drove Buick; wheel spun itself, car drove into wall</p><p><strong>Rule:</strong> Extended product liability to all foreseeable users</p><p><strong>Exam Use:</strong> Liability to not just the purchaser, but all foreseeable users</p>"
+  },
+  {
+    "front": "Wedge v Planters Peanuts",
+    "back": "<p><strong>Summary:</strong> Roommate used exactoblade to remove sticker on label for rebate; Peanut jar smashed and cut open hand</p><p><strong>Rule:</strong> Misuse is part of scope of defense, but didn't apply here because the manufacturer was asking consumers to remove the label</p><p><strong>Exam Use:</strong> Misuse = can be a defense; except if manufacturer encourages misuse</p>"
+  },
+  {
+    "front": "Warning defect",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Nowak v Faberge",
+    "back": "<p><strong>Summary:</strong> Aquanet; insufficient label, similar to prior version - person pierced can near flame, caught fire</p><p><strong>Rule:</strong> Warning label must be 1) clear 2) prominent 3) understandable; such that a consumer not looking for the warning will be aware of danger \u0097 possibility that consumer would act the same is a defense</p><p><strong>Exam Use:</strong> Warning label defect ; defense against warning label defect negligence (defense raised under \"causation\")</p>"
+  },
+  {
+    "front": "False Imprisonment",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Eilers v Coy",
+    "back": "<p><strong>Summary:</strong> Religious cult case: plaintiff was suicidal and family thought he was a danger to himself - believed he needed to be deprogrammed</p><p><strong>Rule:</strong> False imprisonment defense of necessity is only applicable for: reasonable amount of time, reasonable use of force, if defendant(s) sought help from authorities, and if the plaintiff is a danger to themselves or others</p><p><strong>Exam Use:</strong> Necessity Defense for False Imprisonment</p>"
+  },
+  {
+    "front": "Battery",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Hall v McBryde",
+    "back": "<p><strong>Summary:</strong> Intended assault, made contact (shooting from car)</p><p><strong>Rule:</strong> Intent to assault can transfer intent to commit battery (and vice versa)</p><p><strong>Exam Use:</strong> Transferred intent: Intent to commit assault satisfies intent element of battery</p>"
+  },
+  {
+    "front": "Leichtmann v WLW Jacor Comms",
+    "back": "<p><strong>Summary:</strong> Cigar smoke; radio station, harmful contact</p><p><strong>Rule:</strong> Particulate matter can count as battery</p><p><strong>Exam Use:</strong> Transferred intent of wanting to assault can satisfy element for battery</p>"
+  },
+  {
+    "front": "Medical malpractice",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Arc v Volusia Fletcher",
+    "back": "<p><strong>Summary:</strong> Dev. Disabled Camp \u0097 drowned unsupervised; ambulance was negligent took him too far</p><p><strong>Rule:</strong> Medical Mal does not break chain of causation (medical malpractice is foreseeable)</p><p><strong>Exam Use:</strong> CAUSE: med malpractice doesn't break the chain</p>"
+  },
+  {
+    "front": "Pace v Ohio Dept of Transportation",
+    "back": "<p><strong>Summary:</strong> Eggshell plaintiff; banged finger - had prior drug abuse issues + diabetes, needed amputation</p><p><strong>Rule:</strong> Eggshell plaintiff - preexisting conditions are foreseeable under DUTY</p><p><strong>Exam Use:</strong> DUTY:  eggshell plaintiff is foreseeable</p>"
+  },
+  {
+    "front": "Sears v Morrison",
+    "back": "<p><strong>Summary:</strong> Guy ended up with open machine on top of him; someone rescued him but injured herself - she sued him for endangering her</p><p><strong>Rule:</strong> \"Danger invites rescue\" - defendant put himself in harms' way</p><p><strong>Exam Use:</strong> CAUSE: def's own actions triggered the events of them needing to be rescued</p>"
+  },
+  {
+    "front": "Necessity",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Rossi v Del Duca",
+    "back": "<p><strong>Summary:</strong> Girl chased by dog</p><p><strong>Rule:</strong> Can trespass if necessary to avoid harm</p><p><strong>Exam Use:</strong> Trespass: Necessity defense</p>"
+  },
+  {
+    "front": "Bradley v Hunter",
+    "back": "<p><strong>Summary:</strong> Harassed and threatened by man - protected her and her mother by shooting him after warning him</p><p><strong>Rule:</strong> Allowed defenses for wrongful death: self defense; defense of others</p><p><strong>Exam Use:</strong> Self defense, defense of other</p>"
+  },
+  {
+    "front": "Juarez Martinez v Deans",
+    "back": "<p><strong>Summary:</strong> Landlord/boss attacked worker; worker fought back</p><p><strong>Rule:</strong> Can't be first aggressor and claim self defense</p><p><strong>Exam Use:</strong> Self defense; first aggressor</p>"
+  },
+  {
+    "front": "Katko v Britney",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Vincent v Lake Erie",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Hellriegel v Toll",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Reavis v Slominski",
+    "back": "<p>No back content for this card.</p>"
+  },
+  {
+    "front": "Hogan v Tavzel",
+    "back": "<p>No back content for this card.</p>"
+  }
+];
+
+  let currentIndex = 0;
+  let showingBack = false;
+
+  const statusEl    = document.getElementById('status');
+  const cardEl      = document.getElementById('card');
+  const frontEl     = document.getElementById('front');
+  const backEl      = document.getElementById('back');
+  const counterEl   = document.getElementById('counter');
+  const flipBtn     = document.getElementById('flipBtn');
+  const nextBtn     = document.getElementById('nextBtn');
+  const shuffleBtn  = document.getElementById('shuffleBtn');
+  const themeToggle = document.getElementById('themeToggle');
+
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+  });
+
+  function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
+
+  function renderCard() {
+    if (!cards.length) return;
+    const card = cards[currentIndex];
+    frontEl.innerHTML = `<h2>${card.front}</h2>`;
+    backEl.innerHTML  = card.back;
+
+    frontEl.style.display = showingBack ? 'none' : 'block';
+    backEl.style.display  = showingBack ? 'block' : 'none';
+
+    counterEl.textContent = `Card ${currentIndex + 1} of ${cards.length}`;
+  }
+
+  function flipCard() {
+    showingBack = !showingBack;
+    renderCard();
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % cards.length;
+    showingBack = false;
+    renderCard();
+  }
+
+  function reshuffleDeck() {
+    shuffle(cards);
+    currentIndex = 0;
+    showingBack = false;
+    renderCard();
+    statusEl.textContent = `Deck reshuffled (${
+      cards.length
+    } cards from embedded torts CSV).`;
+  }
+
+  flipBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    flipCard();
+  });
+
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    nextCard();
+  });
+
+  shuffleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    reshuffleDeck();
+  });
+
+  shuffle(cards);
+  renderCard();
+</script>
+</body>
+</html>
